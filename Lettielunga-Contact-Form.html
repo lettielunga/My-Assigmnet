@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lettielunga Assignment - Contact Form</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 24px; background: #eef2ff; }
+        .form-card { max-width: 460px; margin: 40px auto; background: white; padding: 28px; border-radius: 18px; box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12); }
+        h2 { margin-bottom: 18px; color: #0f172a; }
+        label { display: block; margin-top: 14px; font-weight: bold; color: #334155; }
+        input, textarea { width: 100%; padding: 12px; margin-top: 8px; border: 1px solid #cbd5e1; border-radius: 10px; }
+        button { margin-top: 22px; padding: 12px 20px; background: #2563eb; color: white; border: none; border-radius: 12px; cursor: pointer; }
+        button:hover { background: #1d4ed8; }
+        p.note { color: #475569; margin-top: 16px; font-size: 0.95rem; }
+    </style>
+</head>
+<body>
+    <div class="form-card">
+        <h2>Lettielunga Assignment Contact</h2>
+        <form id="contactForm">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="e.g. Thabo Mokoena" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="e.g. thabo@email.com" required>
+
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="e.g. 0712345678" pattern="[0-9]{10,}" minlength="10" required>
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Type your message here..." required></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
+        <p class="note">This form is part of the Lettielunga assignment collection.</p>
+        <p id="formFeedback" class="note"></p>
+        </form>
+        <p class="note">This form is part of the Lettielunga assignment collection.</p>
+        <p id="formFeedback" class="note"></p>
+    </div>
+
+    <script>
+      const contactForm = document.getElementById('contactForm');
+      const formFeedback = document.getElementById('formFeedback');
+
+      contactForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+        formFeedback.textContent = 'Thank you! Your message has been received.';
+        contactForm.reset();
+      });
+    </script>
+</body>
+</html>

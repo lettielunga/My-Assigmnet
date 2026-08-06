@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lettielunga Assignment - JS Basics</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 48px 20px;
+      background: #eef2ff;
+      color: #0f172a;
+      text-align: center;
+    }
+    .container {
+      background: #ffffff;
+      padding: 32px;
+      border-radius: 16px;
+      max-width: 560px;
+      margin: 0 auto;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 16px;
+    }
+    button {
+      padding: 14px 32px;
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 16px;
+    }
+    button:hover { background: #1d4ed8; }
+    h1 { margin-bottom: 10px; }
+    p.subtitle { color: #475569; margin-bottom: 24px; }
+    #output { margin-top: 24px; text-align: left; color: #334155; line-height: 1.75; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Lettielunga Assignment</h1>
+    <p class="subtitle">JS basics page for Lettielunga assignment work.</p>
+    <input type="text" id="nameInput" placeholder="Enter your name">
+    <input type="number" id="ageInput" placeholder="Enter your age">
+    <button onclick="runAll()">Run Code</button>
+    <div id="output"></div>
+  </div>
+
+  <script>
+    function greetUser(name, age) {
+      let message = '';
+      if (age >= 18) {
+        message += `Hello ${name}! You are an adult.<br><br>`;
+      } else {
+        message += `Hello ${name}! You are under 18.<br><br>`;
+      }
+      message += 'Counting from 1 to 5:<br>';
+      for (let i = 1; i <= 5; i++) {
+        message += `Number: ${i}<br>`;
+      }
+      return message;
+    }
+
+    function runAll() {
+      const name = document.getElementById('nameInput').value.trim();
+      const age = document.getElementById('ageInput').value;
+      const output = document.getElementById('output');
+      if (!name || !age) {
+        output.innerHTML = 'Please fill both fields!';
+        return;
+      }
+      output.innerHTML = greetUser(name, age);
+    }
+  </script>
+</body>
+</html>
